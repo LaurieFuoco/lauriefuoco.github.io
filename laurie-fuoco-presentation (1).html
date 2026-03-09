@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laurie Fuoco — Créatrice Visuelle Freelance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://use.typekit.net/awd6xii.css"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --blue:#0500ff;
+      --blue-dim:#2520cc;
+      --dark:#3c3333;
+      --dark-mid:#5a5050;
+      --dark-light:#9a9090;
+      --bg:#fefbff;
+      --cream:#f0ecf7;
+      --font-title:'juana','Didot','Bodoni MT',Georgia,serif;
+      --font-body:'Be Vietnam Pro','Helvetica Neue',sans-serif;
+    }
+
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--dark);overflow-x:hidden}
+
+    body::before{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.25;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(254,251,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(60,51,51,.07)}
+    .nav-logo{font-family:var(--font-title);font-size:1.15rem;font-weight:400;color:var(--dark);text-decoration:none;letter-spacing:.04em}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dark-mid);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--blue)}
+
+    /* ── HERO ── */
+    .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:60px;overflow:hidden}
+    .hero-left{background:var(--dark);display:flex;flex-direction:column;justify-content:flex-end;padding:4rem 3.5rem;position:relative;overflow:hidden}
+    .hero-left::before{content:'';position:absolute;top:-20%;left:-15%;width:75%;height:75%;background:radial-gradient(ellipse,rgba(5,0,255,.2) 0%,transparent 65%);border-radius:50%;animation:breathe 7s ease-in-out infinite}
+    .hero-left::after{content:'';position:absolute;bottom:5%;right:-10%;width:55%;height:55%;background:radial-gradient(ellipse,rgba(5,0,255,.1) 0%,transparent 65%);border-radius:50%;animation:breathe 9s ease-in-out infinite reverse}
+    @keyframes breathe{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.12) translate(4%,4%)}}
+    .hero-tag{font-family:var(--font-body);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(240,236,247,.45);margin-bottom:1.4rem;opacity:0;animation:fadeUp .8s ease forwards .3s}
+    .hero-name{font-family:var(--font-title);font-size:clamp(3.5rem,6vw,5.8rem);font-weight:400;line-height:1;color:var(--cream);opacity:0;animation:fadeUp .9s ease forwards .5s}
+    .hero-name em{font-style:italic;color:var(--blue)}
+    .hero-subtitle{font-family:var(--font-title);font-size:clamp(1rem,1.8vw,1.3rem);font-weight:300;font-style:italic;color:rgba(240,236,247,.55);margin-top:1rem;margin-bottom:2.5rem;line-height:1.55;opacity:0;animation:fadeUp .9s ease forwards .7s}
+    .hero-cta{display:inline-flex;align-items:center;gap:.75rem;background:var(--blue);color:#fff;text-decoration:none;font-family:var(--font-body);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:1rem 2rem;transition:background .25s ease,gap .25s ease;width:fit-content;opacity:0;animation:fadeUp .9s ease forwards .9s}
+    .hero-cta:hover{background:var(--blue-dim);gap:1.1rem}
+    .hero-right{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 4rem 4rem;position:relative}
+    .hero-right::before{content:'LF';position:absolute;top:2rem;right:3rem;font-family:var(--font-title);font-size:9rem;font-weight:400;color:rgba(5,0,255,.05);line-height:1;pointer-events:none}
+    .hero-intro{font-family:var(--font-title);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;line-height:1.45;color:var(--dark);margin-bottom:1.8rem;opacity:0;animation:fadeUp .9s ease forwards .6s}
+    .hero-intro strong{font-weight:600;color:var(--blue)}
+    .hero-body{font-size:.92rem;line-height:1.85;color:var(--dark-mid);max-width:420px;opacity:0;animation:fadeUp .9s ease forwards .8s}
+    .divider-line{width:36px;height:2px;background:var(--blue);margin:1.8rem 0;opacity:0;animation:fadeUp .9s ease forwards 1s}
+
+    /* ── SHARED ── */
+    section{padding:6rem 0}
+    .container{max-width:1100px;margin:0 auto;padding:0 3rem}
+    .section-label{font-family:var(--font-body);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
+    .section-label::after{content:'';width:36px;height:1px;background:var(--blue);opacity:.4}
+    .section-title{font-family:var(--font-title);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;line-height:1.2;margin-bottom:1rem}
+    .section-title em{font-style:italic;color:var(--blue)}
+
+    /* ── QUOTE BANNER ── */
+    .quote-banner{background:var(--blue);color:#fff;padding:2rem 3rem;text-align:center}
+    .quote-text{font-family:var(--font-title);font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:300;font-style:italic}
+
+    /* ── SERVICES ── */
+    .services-section{background:var(--dark);color:var(--cream)}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:3.5rem;border:1px solid rgba(255,255,255,.06)}
+    .service-card{background:var(--dark);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s ease}
+    .service-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+    .service-card:hover{background:rgba(5,0,255,.07)}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-icon{font-size:1.8rem;margin-bottom:1.2rem;display:block}
+    .service-name{font-family:var(--font-title);font-size:1.4rem;font-weight:400;color:var(--cream);margin-bottom:.75rem}
+    .service-desc{font-size:.84rem;color:rgba(240,236,247,.52);line-height:1.75;margin-bottom:1.2rem}
+    .service-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+    .tag{font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;border:1px solid rgba(5,0,255,.4);color:rgba(5,0,255,.9);background:rgba(5,0,255,.06)}
+
+    /* ── CLIENTÈLE ── */
+    .clients-section{background:var(--cream)}
+    .clients-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+    .client-card{border:1px solid rgba(60,51,51,.1);padding:2.5rem;background:var(--bg);position:relative;transition:transform .3s ease,box-shadow .3s ease}
+    .client-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(5,0,255,.07)}
+    .client-number{position:absolute;top:1.5rem;right:2rem;font-family:var(--font-title);font-size:3.5rem;font-weight:400;color:rgba(5,0,255,.07);line-height:1}
+    .client-icon{font-size:1.5rem;margin-bottom:1rem}
+    .client-title{font-family:var(--font-title);font-size:1.45rem;font-weight:400;margin-bottom:.75rem;color:var(--dark)}
+    .client-desc{font-size:.87rem;color:var(--dark-mid);line-height:1.78}
+    .client-list{margin-top:1rem;list-style:none;display:flex;flex-direction:column;gap:.35rem}
+    .client-list li{font-size:.82rem;color:var(--dark-mid);padding-left:1rem;position:relative}
+    .client-list li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:.7rem;line-height:1.5}
+
+    /* ── PORTFOLIO ANALYSE ── */
+    .analysis-section{background:var(--bg)}
+    .analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+    .analysis-card{padding:2rem;border-left:3px solid var(--blue);background:var(--cream)}
+    .analysis-card.green{border-left-color:#4a7c59}
+    .analysis-card.gold{border-left-color:#9b7b3d}
+    .analysis-card.warm{border-left-color:var(--dark-mid)}
+    .analysis-card .emoji{font-size:1.3rem;margin-bottom:.6rem;display:block}
+    .analysis-card h3{font-family:var(--font-title);font-size:1.15rem;font-weight:600;margin-bottom:.5rem;color:var(--dark)}
+    .analysis-card ul{list-style:none;padding:0}
+    .analysis-card ul li{font-size:.85rem;color:var(--dark-mid);line-height:1.7;padding-left:1rem;position:relative;margin-bottom:.25rem}
+    .analysis-card ul li::before{content:'·';position:absolute;left:0;color:var(--blue);font-size:1.2rem;line-height:1.2}
+
+    /* ── QUESTIONNAIRE ── */
+    .questionnaire-section{background:var(--cream)}
+
+    .devis-entry{text-align:center;padding:2rem 0 4rem}
+    .devis-entry-title{font-family:var(--font-title);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;margin-bottom:.75rem}
+    .devis-entry-sub{font-size:.95rem;color:var(--dark-mid);max-width:540px;margin:0 auto 2.5rem;line-height:1.8}
+    .devis-open-btn{display:inline-flex;align-items:center;gap:.75rem;background:var(--blue);color:#fff;font-family:var(--font-body);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding:1.1rem 2.5rem;border:none;cursor:pointer;transition:background .25s ease,gap .25s ease}
+    .devis-open-btn:hover{background:var(--blue-dim);gap:1.1rem}
+
+    /* Modal overlay */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(60,51,51,.55);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;padding:1.5rem}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:var(--bg);width:100%;max-width:760px;max-height:90vh;overflow-y:auto;position:relative;animation:fadeUp .35s ease}
+    .modal-header{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid rgba(60,51,51,.08);position:sticky;top:0;background:var(--bg);z-index:10;display:flex;justify-content:space-between;align-items:flex-start}
+    .modal-title{font-family:var(--font-title);font-size:1.6rem;font-weight:400;color:var(--dark);line-height:1.2}
+    .modal-close{background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--dark-light);padding:.25rem;transition:color .2s}
+    .modal-close:hover{color:var(--dark)}
+    .modal-body{padding:2rem 2.5rem 2.5rem}
+
+    /* Progress bar */
+    .progress-bar{height:3px;background:rgba(5,0,255,.12);margin-bottom:2rem;position:relative}
+    .progress-fill{height:100%;background:var(--blue);transition:width .4s ease}
+    .progress-label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dark-light);margin-bottom:1.5rem}
+
+    /* Step panels */
+    .form-panel{display:none}
+    .form-panel.active{display:block;animation:fadeUp .35s ease}
+    .panel-title{font-family:var(--font-title);font-size:1.3rem;font-weight:400;color:var(--dark);margin-bottom:.3rem}
+    .panel-desc{font-size:.83rem;color:var(--dark-light);line-height:1.7;margin-bottom:1.8rem}
+
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.8rem}
+    .form-grid.one-col{grid-template-columns:1fr}
+    .form-group{display:flex;flex-direction:column;gap:.45rem}
+    .form-group.span2{grid-column:span 2}
+    .form-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-mid);font-weight:500}
+    .form-sublabel{font-size:.76rem;color:var(--dark-light);margin-top:-.25rem;line-height:1.5}
+
+    .form-input,.form-select,.form-textarea{font-family:var(--font-body);font-size:.88rem;color:var(--dark);background:var(--bg);border:1px solid rgba(60,51,51,.15);padding:.7rem 1rem;outline:none;width:100%;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(5,0,255,.07)}
+    .form-input::placeholder,.form-textarea::placeholder{color:var(--dark-light)}
+    .form-textarea{resize:vertical;min-height:100px}
+    .select-wrap{position:relative}
+    .select-wrap::after{content:'↓';position:absolute;right:.9rem;top:50%;transform:translateY(-50%);color:var(--blue);font-size:.78rem;pointer-events:none}
+
+    .radio-group{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}
+    .radio-pill{cursor:pointer}
+    .radio-pill input{display:none}
+    .radio-lbl{display:inline-block;font-size:.78rem;letter-spacing:.06em;padding:.42rem 1rem;border:1px solid rgba(5,0,255,.25);color:var(--dark-mid);transition:all .2s;user-select:none}
+    .radio-pill input:checked+.radio-lbl{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .radio-pill:hover .radio-lbl{border-color:var(--blue);color:var(--blue)}
+
+    .checkbox-col{display:flex;flex-direction:column;gap:.5rem;margin-top:.2rem}
+    .cb-item{display:flex;align-items:center;gap:.7rem;cursor:pointer}
+    .cb-item input{display:none}
+    .cb-box{width:17px;height:17px;flex-shrink:0;border:1.5px solid rgba(5,0,255,.3);background:var(--bg);display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .cb-item input:checked+.cb-box{background:var(--blue);border-color:var(--blue)}
+    .cb-item input:checked+.cb-box::after{content:'✓';color:#fff;font-size:.65rem;font-weight:700}
+    .cb-lbl{font-size:.86rem;color:var(--dark-mid)}
+
+    .range-wrap{display:flex;flex-direction:column;gap:.4rem;margin-top:.2rem}
+    .range-input{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:rgba(5,0,255,.15);outline:none}
+    .range-input::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;background:var(--blue);cursor:pointer;border-radius:0}
+    .range-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--dark-light);letter-spacing:.04em}
+    .range-val{font-size:.9rem;font-weight:500;color:var(--blue);text-align:center;margin-top:.15rem}
+
+    .form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(60,51,51,.08)}
+    .form-nav-info{font-size:.75rem;color:var(--dark-light);letter-spacing:.05em}
+    .btn-primary{display:inline-flex;align-items:center;gap:.65rem;background:var(--blue);color:#fff;font-family:var(--font-body);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.85rem 1.8rem;border:none;cursor:pointer;transition:background .25s ease,gap .25s ease}
+    .btn-primary:hover{background:var(--blue-dim);gap:.95rem}
+    .btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark-mid);font-family:var(--font-body);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.85rem 1.4rem;border:1px solid rgba(60,51,51,.18);cursor:pointer;transition:all .2s}
+    .btn-secondary:hover{border-color:var(--dark);color:var(--dark)}
+
+    /* Devis result */
+    .devis-result{display:none;animation:fadeUp .4s ease}
+    .devis-result.show{display:block}
+    .devis-header-box{background:var(--dark);color:var(--cream);padding:2rem 2.5rem;margin-bottom:1.5rem}
+    .devis-header-box h3{font-family:var(--font-title);font-size:1.6rem;font-weight:400;margin-bottom:.4rem}
+    .devis-header-box p{font-size:.84rem;color:rgba(240,236,247,.65);line-height:1.7}
+    .devis-lines{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem}
+    .devis-line{display:flex;justify-content:space-between;align-items:flex-start;padding:1rem 1.2rem;background:var(--cream);border-left:3px solid var(--blue);gap:1rem}
+    .devis-line-label{font-size:.85rem;color:var(--dark);line-height:1.5}
+    .devis-line-label small{display:block;font-size:.75rem;color:var(--dark-light);margin-top:.15rem}
+    .devis-line-price{font-family:var(--font-title);font-size:1.1rem;font-weight:400;color:var(--blue);white-space:nowrap}
+    .devis-total-box{background:var(--blue);color:#fff;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+    .devis-total-label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+    .devis-total-amount{font-family:var(--font-title);font-size:1.8rem;font-weight:400}
+    .devis-disclaimer{font-size:.78rem;color:var(--dark-light);line-height:1.7;padding:1rem;border:1px solid rgba(60,51,51,.1);margin-bottom:1.5rem}
+    .email-row{display:flex;gap:.75rem;align-items:stretch;margin-bottom:1rem}
+    .email-row .form-input{flex:1}
+    .send-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue);color:#fff;font-family:var(--font-body);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.7rem 1.5rem;border:none;cursor:pointer;transition:background .25s,gap .25s;white-space:nowrap}
+    .send-btn:hover{background:var(--blue-dim);gap:.75rem}
+    .send-confirm{display:none;font-size:.85rem;color:#4a7c59;font-weight:500;margin-top:.5rem;padding:.6rem 1rem;background:rgba(74,124,89,.08);border-left:3px solid #4a7c59}
+    .send-confirm.show{display:block}
+
+    /* ── CONTACT ── */
+    .contact-section{background:var(--dark);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+    .contact-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(5,0,255,.16) 0%,transparent 65%);pointer-events:none}
+    .contact-section .section-label{justify-content:center;color:rgba(240,236,247,.45)}
+    .contact-section .section-label::after{background:rgba(240,236,247,.25)}
+    .contact-tagline{font-family:var(--font-title);font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:300;font-style:italic;color:rgba(240,236,247,.6);max-width:520px;margin:0 auto 2.5rem;line-height:1.65}
+    .contact-links{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+    .contact-link{display:inline-flex;align-items:center;gap:.6rem;color:var(--cream);text-decoration:none;font-family:var(--font-body);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.9rem 1.8rem;border:1px solid rgba(240,236,247,.18);transition:background .25s,border-color .25s}
+    .contact-link:hover{background:rgba(5,0,255,.2);border-color:var(--blue)}
+    .contact-link.primary{background:var(--blue);border-color:var(--blue)}
+    .contact-link.primary:hover{background:var(--blue-dim);border-color:var(--blue-dim)}
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}
+      .nav-links{display:none}
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-left{min-height:55vh;padding:5rem 2rem 3rem}
+      .hero-right{padding:3rem 2rem}
+      .services-grid,.clients-grid,.analysis-grid,.form-grid{grid-template-columns:1fr}
+      .form-group.span2{grid-column:span 1}
+      .container{padding:0 1.5rem}
+      section{padding:4rem 0}
+      .modal-box{max-height:95vh}
+      .modal-header,.modal-body{padding-left:1.5rem;padding-right:1.5rem}
+      .email-row{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Laurie Fuoco</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#clientele">Clientèle</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#questionnaire">Devis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Freelance · Paris · Disponible</p>
+      <h1 class="hero-name">Laurie<br><em>Fuoco</em></h1>
+      <p class="hero-subtitle">Créatrice visuelle<br>au service des univers qui inspirent</p>
+      <a class="hero-cta" href="#questionnaire">Démarrer un projet →</a>
+    </div>
+    <div class="hero-right">
+      <p class="hero-intro">Je donne une <strong>voix visuelle</strong> à vos projets — qu'ils soient portés par la scène, le corps ou l'âme.</p>
+      <p class="hero-body">Photographe, vidéaste et designeuse graphique, je travaille aux côtés des structures culturelles, des artistes et des professionnels du bien-être pour construire des identités visuelles cohérentes, authentiques et touchantes.</p>
+      <div class="divider-line"></div>
+      <p class="hero-body">Mon approche est sensible et collaborative — je prends le temps de comprendre votre univers avant de créer. Chaque projet est une rencontre.</p>
+    </div>
+  </div>
+
+  <!-- QUOTE BANNER -->
+  <div class="quote-banner">
+    <p class="quote-text">"L'image juste n'est pas celle qui dit tout — c'est celle qui fait ressentir."</p>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <p class="section-label" style="color:rgba(240,236,247,.4)">Ce que je fais</p>
+      <h2 class="section-title" style="color:var(--cream)">Mes <em>savoir-faire</em></h2>
+      <p style="color:rgba(240,236,247,.48);font-size:.92rem;max-width:500px;line-height:1.75;margin-top:.5rem">Trois expertises complémentaires pour couvrir tous vos besoins de communication visuelle.</p>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="service-icon">📷</span>
+          <h3 class="service-name">Photo & Vidéo</h3>
+          <p class="service-desc">Captation et réalisation pensées pour mettre en valeur votre univers avec authenticité et intention.</p>
+          <div class="service-tags"><span class="tag">Reportage</span><span class="tag">Portrait</span><span class="tag">Événementiel</span><span class="tag">Teaser</span><span class="tag">Réels / Shorts</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">✦</span>
+          <h3 class="service-name">Design Graphique</h3>
+          <p class="service-desc">Création d'identités visuelles, d'affiches, de supports de communication qui reflètent votre identité profonde.</p>
+          <div class="service-tags"><span class="tag">Identité visuelle</span><span class="tag">Affiche</span><span class="tag">Flyer</span><span class="tag">Supports print</span><span class="tag">Web</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">◎</span>
+          <h3 class="service-name">Réseaux Sociaux</h3>
+          <p class="service-desc">Stratégie de contenu et création visuelle pour une présence en ligne cohérente, régulière et engageante.</p>
+          <div class="service-tags"><span class="tag">Instagram</span><span class="tag">Direction artistique</span><span class="tag">Templates</span><span class="tag">Calendrier éditorial</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTÈLE -->
+  <section id="clientele" class="clients-section">
+    <div class="container">
+      <p class="section-label">Avec qui je travaille</p>
+      <h2 class="section-title">Les univers qui <em>m'animent</em></h2>
+      <p style="color:var(--dark-mid);font-size:.92rem;max-width:500px;line-height:1.75;margin-top:.5rem">Je cherche à m'engager dans des projets porteurs de sens, d'humain et de beauté.</p>
+      <div class="clients-grid">
+        <div class="client-card reveal">
+          <span class="client-number">01</span>
+          <div class="client-icon">🌿</div>
+          <h3 class="client-title">Bien-être & Soin</h3>
+          <p class="client-desc">Je crois profondément à la puissance du soin et de l'écoute de soi. Je veux mettre mon regard au service de ceux qui accompagnent les autres vers un mieux-être.</p>
+          <ul class="client-list">
+            <li>Praticien·nes en yoga, sophrologie, méditation</li>
+            <li>Coachs, thérapeutes, soignants holistiques</li>
+            <li>Studios et centres de bien-être</li>
+            <li>Retraites, ateliers, événements de soin</li>
+          </ul>
+        </div>
+        <div class="client-card reveal">
+          <span class="client-number">02</span>
+          <div class="client-icon">🎭</div>
+          <h3 class="client-title">Théâtre & Arts du Spectacle</h3>
+          <p class="client-desc">La scène me fascine — sa fugacité, son intensité. Je veux capturer et amplifier ce qui se joue, pour que l'éphémère laisse une trace.</p>
+          <ul class="client-list">
+            <li>Compagnies de théâtre, de danse, de cirque</li>
+            <li>Metteurs en scène, comédiens, artistes</li>
+            <li>Festivals culturels et programmations</li>
+            <li>Dossiers de présentation, captations, teasers</li>
+          </ul>
+        </div>
+        <div class="client-card reveal">
+          <span class="client-number">03</span>
+          <div class="client-icon">🏛</div>
+          <h3 class="client-title">Associations & Culture</h3>
+          <p class="client-desc">Les structures associatives méritent une communication à la hauteur de leurs ambitions. Je propose des tarifs adaptés et un engagement sincère.</p>
+          <ul class="client-list">
+            <li>Associations culturelles et artistiques</li>
+            <li>Lieux alternatifs, tiers-lieux, galeries</li>
+            <li>Événements et projets communautaires</li>
+          </ul>
+        </div>
+        <div class="client-card reveal" style="background:linear-gradient(135deg,var(--cream) 0%,rgba(5,0,255,.04) 100%)">
+          <span class="client-number" style="color:rgba(5,0,255,.07)">✦</span>
+          <div class="client-icon">💬</div>
+          <h3 class="client-title">Vous avez un projet ?</h3>
+          <p class="client-desc">Même si votre activité ne rentre pas dans ces catégories, parlons-en. Ce qui compte, c'est que votre projet me touche — et que l'on construise quelque chose d'authentique ensemble.</p>
+          <br>
+          <a href="#questionnaire" style="font-size:.78rem;color:var(--blue);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--blue);padding-bottom:2px">Obtenir un devis →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="analysis-section">
+    <div class="container">
+      <p class="section-label">Mon portfolio</p>
+      <h2 class="section-title">Ce que j'ai <em>créé</em></h2>
+      <p style="color:var(--dark-mid);font-size:.92rem;max-width:560px;line-height:1.75;margin-top:.5rem;margin-bottom:1rem">Retrouvez mes réalisations sur mon portfolio Canva — identités visuelles, photos, vidéos et contenus pour les réseaux.</p>
+      <a href="https://lauriefuoco.my.canva.site/" target="_blank" style="display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:3px;margin-bottom:3rem">Voir le portfolio complet →</a>
+      <h3 style="font-family:var(--font-title);font-size:1.55rem;font-weight:400;margin-bottom:1.5rem;color:var(--dark)">Recommandations pour faire évoluer votre portfolio</h3>
+      <div class="analysis-grid">
+        <div class="analysis-card green reveal">
+          <span class="emoji">✅</span><h3>À garder</h3>
+          <ul><li>La présence sur Canva Site — simple, accessible et professionnel</li><li>Une navigation claire et directe</li><li>La mise en avant visuelle de vos créations</li></ul>
+        </div>
+        <div class="analysis-card gold reveal">
+          <span class="emoji">➕</span><h3>À ajouter</h3>
+          <ul><li>Une section "À propos" avec votre parcours et votre personnalité</li><li>Des témoignages clients (2-3 suffisent pour débuter)</li><li>Une page dédiée aux secteurs bien-être / arts du spectacle</li><li>Un appel à l'action clair et un email de contact</li><li>Vos tarifs ou une formule de devis en ligne</li></ul>
+        </div>
+        <div class="analysis-card reveal">
+          <span class="emoji">🔧</span><h3>À améliorer</h3>
+          <ul><li>Organiser les projets par domaine (photo / design / vidéo / RS)</li><li>Contextualiser chaque projet : client, objectif, résultat</li><li>Optimiser pour mobile (test important sur Canva Sites)</li><li>Ajouter des mots-clés SEO pour être trouvée sur Google</li></ul>
+        </div>
+        <div class="analysis-card warm reveal">
+          <span class="emoji">🔄</span><h3>À repenser</h3>
+          <ul><li>Réfléchir à un domaine personnalisé (lauriefuoco.fr)</li><li>Cohérence entre portfolio, réseaux sociaux et cette présentation</li><li>Envisager Notion ou Webflow à moyen terme pour plus de flexibilité</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONNAIRE / DEVIS -->
+  <section id="questionnaire" class="questionnaire-section">
+    <div class="container">
+      <p class="section-label">Votre projet</p>
+      <h2 class="section-title">Obtenez un <em>devis</em> personnalisé</h2>
+      <div class="devis-entry reveal">
+        <p class="devis-entry-sub">Répondez à quelques questions sur votre projet et recevez immédiatement une estimation budgétaire sur-mesure, accompagnée d'une synthèse de votre demande.</p>
+        <button class="devis-open-btn" onclick="openModal()">Démarrer le questionnaire →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL QUESTIONNAIRE -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal-box" id="modalBox">
+
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalStepTitle">Votre projet</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:14%"></div></div>
+        <p class="progress-label" id="progressLabel">Étape 1 / 7</p>
+
+        <!-- STEP 1 : Profil client -->
+        <div class="form-panel active" id="panel-0">
+          <p class="panel-title">Parlez-moi de vous</p>
+          <p class="panel-desc">Ces informations me permettent de mieux comprendre votre contexte et d'adapter mes recommandations.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Votre prénom & nom</label>
+              <input class="form-input" id="f_nom" type="text" placeholder="ex. Marie Dupont"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Votre structure / organisation</label>
+              <input class="form-input" id="f_structure" type="text" placeholder="ex. Compagnie Les Éphémères"/>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Votre secteur d'activité</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="secteur" value="bien-etre"/><span class="radio-lbl">🌿 Bien-être & Soin</span></label>
+                <label class="radio-pill"><input type="radio" name="secteur" value="theatre"/><span class="radio-lbl">🎭 Théâtre / Spectacle</span></label>
+                <label class="radio-pill"><input type="radio" name="secteur" value="association"/><span class="radio-lbl">🏛 Association / Culture</span></label>
+                <label class="radio-pill"><input type="radio" name="secteur" value="entreprise"/><span class="radio-lbl">🏢 Entreprise / Startup</span></label>
+                <label class="radio-pill"><input type="radio" name="secteur" value="independant"/><span class="radio-lbl">👤 Indépendant·e</span></label>
+                <label class="radio-pill"><input type="radio" name="secteur" value="autre"/><span class="radio-lbl">Autre</span></label>
+              </div>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Avez-vous déjà travaillé avec un·e freelance créatif·ve ?</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="experience" value="non"/><span class="radio-lbl">Non, c'est une première</span></label>
+                <label class="radio-pill"><input type="radio" name="experience" value="oui-ponctuel"/><span class="radio-lbl">Oui, ponctuellement</span></label>
+                <label class="radio-pill"><input type="radio" name="experience" value="oui-regulier"/><span class="radio-lbl">Oui, régulièrement</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="form-nav">
+            <span class="form-nav-info">1 / 7</span>
+            <button class="btn-primary" onclick="goTo(1)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 : Besoins -->
+        <div class="form-panel" id="panel-1">
+          <p class="panel-title">Vos besoins</p>
+          <p class="panel-desc">Quelles prestations recherchez-vous ? Vous pouvez sélectionner plusieurs options.</p>
+          <div class="form-grid one-col">
+            <div class="form-group">
+              <label class="form-label">Type(s) de prestation(s) souhaitée(s)</label>
+              <div class="checkbox-col">
+                <label class="cb-item"><input type="checkbox" id="cb_photo"/><span class="cb-box"></span><span class="cb-lbl">📷 Photographie (portrait, reportage, événementiel)</span></label>
+                <label class="cb-item"><input type="checkbox" id="cb_video"/><span class="cb-box"></span><span class="cb-lbl">🎬 Vidéo (teaser, captation, réels, mini-doc)</span></label>
+                <label class="cb-item"><input type="checkbox" id="cb_identite"/><span class="cb-box"></span><span class="cb-lbl">✦ Identité visuelle (logo, charte graphique)</span></label>
+                <label class="cb-item"><input type="checkbox" id="cb_print"/><span class="cb-box"></span><span class="cb-lbl">🖨 Supports print (affiche, flyer, programme)</span></label>
+                <label class="cb-item"><input type="checkbox" id="cb_rs"/><span class="cb-box"></span><span class="cb-lbl">◎ Gestion & création de contenu réseaux sociaux</span></label>
+                <label class="cb-item"><input type="checkbox" id="cb_pack"/><span class="cb-box"></span><span class="cb-lbl">⭐ Pack communication complet (combinaison de plusieurs)</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Décrivez votre projet en quelques mots</label>
+              <textarea class="form-textarea" id="f_description" placeholder="ex. Je lance un studio de yoga et j'ai besoin d'une identité visuelle cohérente et de photos pour mon site..."></textarea>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goTo(0)">← Retour</button>
+            <span class="form-nav-info">2 / 7</span>
+            <button class="btn-primary" onclick="goTo(2)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 : Attentes -->
+        <div class="form-panel" id="panel-2">
+          <p class="panel-title">Vos attentes</p>
+          <p class="panel-desc">Comprendre vos priorités m'aide à proposer la meilleure approche créative.</p>
+          <div class="form-grid">
+            <div class="form-group span2">
+              <label class="form-label">Ce qui est le plus important pour vous dans ce projet</label>
+              <div class="checkbox-col">
+                <label class="cb-item"><input type="checkbox" id="att_authenticite"/><span class="cb-box"></span><span class="cb-lbl">L'authenticité et le sens — je veux quelque chose qui me ressemble vraiment</span></label>
+                <label class="cb-item"><input type="checkbox" id="att_pro"/><span class="cb-box"></span><span class="cb-lbl">Le professionnalisme — une image soignée et crédible</span></label>
+                <label class="cb-item"><input type="checkbox" id="att_visibilite"/><span class="cb-box"></span><span class="cb-lbl">La visibilité — toucher plus de monde, gagner en notoriété</span></label>
+                <label class="cb-item"><input type="checkbox" id="att_cohérence"/><span class="cb-box"></span><span class="cb-lbl">La cohérence — harmoniser tous mes supports de communication</span></label>
+                <label class="cb-item"><input type="checkbox" id="att_rapidite"/><span class="cb-box"></span><span class="cb-lbl">La rapidité — j'ai un délai serré à respecter</span></label>
+                <label class="cb-item"><input type="checkbox" id="att_autonomie"/><span class="cb-box"></span><span class="cb-lbl">L'autonomie — je veux pouvoir gérer moi-même après livraison</span></label>
+              </div>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Avez-vous déjà une identité visuelle / charte existante ?</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="charte" value="non"/><span class="radio-lbl">Non, je pars de zéro</span></label>
+                <label class="radio-pill"><input type="radio" name="charte" value="partielle"/><span class="radio-lbl">Partiellement (logo seulement)</span></label>
+                <label class="radio-pill"><input type="radio" name="charte" value="oui"/><span class="radio-lbl">Oui, charte complète à respecter</span></label>
+                <label class="radio-pill"><input type="radio" name="charte" value="refonte"/><span class="radio-lbl">Oui, mais je veux la faire évoluer</span></label>
+              </div>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Références ou inspirations visuelles</label>
+              <p class="form-sublabel">Comptes Instagram, sites, marques qui vous inspirent ou que vous admirez</p>
+              <textarea class="form-textarea" id="f_inspi" placeholder="ex. @studiomiro, marque Aesop, le site de la Comédie Française..." style="min-height:75px"></textarea>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goTo(1)">← Retour</button>
+            <span class="form-nav-info">3 / 7</span>
+            <button class="btn-primary" onclick="goTo(3)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 : Volume & délais -->
+        <div class="form-panel" id="panel-3">
+          <p class="panel-title">Volume & délais</p>
+          <p class="panel-desc">Ces éléments me permettent d'estimer la durée et l'organisation de la mission.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Deadline souhaitée</label>
+              <div class="select-wrap">
+                <select class="form-select" id="f_deadline">
+                  <option value="">-- Choisir --</option>
+                  <option value="urgent">Urgent (moins de 2 semaines)</option>
+                  <option value="1mois">Dans le mois</option>
+                  <option value="3mois">Dans les 3 mois</option>
+                  <option value="flexible">Flexible / pas de date précise</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type de collaboration envisagée</label>
+              <div class="select-wrap">
+                <select class="form-select" id="f_collab">
+                  <option value="">-- Choisir --</option>
+                  <option value="ponctuel">Mission ponctuelle (one-shot)</option>
+                  <option value="recurrent">Suivi mensuel / récurrent</option>
+                  <option value="long">Projet long terme (+3 mois)</option>
+                  <option value="incertain">Je ne sais pas encore</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Pour la photo/vidéo — nombre de jours de tournage estimé</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="jours" value="0"/><span class="radio-lbl">Non concerné</span></label>
+                <label class="radio-pill"><input type="radio" name="jours" value="demi"/><span class="radio-lbl">Demi-journée</span></label>
+                <label class="radio-pill"><input type="radio" name="jours" value="1"/><span class="radio-lbl">1 journée</span></label>
+                <label class="radio-pill"><input type="radio" name="jours" value="2-3"/><span class="radio-lbl">2-3 jours</span></label>
+                <label class="radio-pill"><input type="radio" name="jours" value="4+"/><span class="radio-lbl">4 jours ou plus</span></label>
+              </div>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Pour les réseaux sociaux — fréquence de publication souhaitée</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="freq" value="0"/><span class="radio-lbl">Non concerné</span></label>
+                <label class="radio-pill"><input type="radio" name="freq" value="2-3"/><span class="radio-lbl">2-3 posts / semaine</span></label>
+                <label class="radio-pill"><input type="radio" name="freq" value="5+"/><span class="radio-lbl">5+ posts / semaine</span></label>
+                <label class="radio-pill"><input type="radio" name="freq" value="stories"/><span class="radio-lbl">Stories quotidiennes</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goTo(2)">← Retour</button>
+            <span class="form-nav-info">4 / 7</span>
+            <button class="btn-primary" onclick="goTo(4)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- STEP 5 : Budget -->
+        <div class="form-panel" id="panel-4">
+          <p class="panel-title">Budget & investissement</p>
+          <p class="panel-desc">La transparence sur le budget m'aide à vous proposer la meilleure solution possible dans votre enveloppe.</p>
+          <div class="form-grid one-col">
+            <div class="form-group">
+              <label class="form-label">Fourchette de budget envisagée pour ce projet</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="budget" value="500"/><span class="radio-lbl">Moins de 500 €</span></label>
+                <label class="radio-pill"><input type="radio" name="budget" value="1000"/><span class="radio-lbl">500 – 1 000 €</span></label>
+                <label class="radio-pill"><input type="radio" name="budget" value="2000"/><span class="radio-lbl">1 000 – 2 000 €</span></label>
+                <label class="radio-pill"><input type="radio" name="budget" value="3000"/><span class="radio-lbl">2 000 – 3 500 €</span></label>
+                <label class="radio-pill"><input type="radio" name="budget" value="5000"/><span class="radio-lbl">3 500 – 5 000 €</span></label>
+                <label class="radio-pill"><input type="radio" name="budget" value="5000+"/><span class="radio-lbl">Plus de 5 000 €</span></label>
+                <label class="radio-pill"><input type="radio" name="budget" value="sais-pas"/><span class="radio-lbl">Je ne sais pas encore</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Possibilité d'un budget en plusieurs fois / échelonné ?</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="echelon" value="oui"/><span class="radio-lbl">Oui, c'est important pour moi</span></label>
+                <label class="radio-pill"><input type="radio" name="echelon" value="non"/><span class="radio-lbl">Non, je préfère un paiement en une fois</span></label>
+                <label class="radio-pill"><input type="radio" name="echelon" value="indifferent"/><span class="radio-lbl">Peu importe</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Avez-vous des contraintes de financement spécifiques ?</label>
+              <p class="form-sublabel">Budget associatif, subvention, financement participatif…</p>
+              <textarea class="form-textarea" id="f_financement" placeholder="ex. Budget associatif de 800 €, dossier de subvention en cours..." style="min-height:75px"></textarea>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goTo(3)">← Retour</button>
+            <span class="form-nav-info">5 / 7</span>
+            <button class="btn-primary" onclick="goTo(5)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- STEP 6 : Communication & contexte -->
+        <div class="form-panel" id="panel-5">
+          <p class="panel-title">Votre communication actuelle</p>
+          <p class="panel-desc">Un aperçu de votre situation actuelle m'aide à mesurer le chemin à parcourir ensemble.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Vos réseaux sociaux actifs</label>
+              <div class="checkbox-col">
+                <label class="cb-item"><input type="checkbox" id="rs_ig"/><span class="cb-box"></span><span class="cb-lbl">Instagram</span></label>
+                <label class="cb-item"><input type="checkbox" id="rs_fb"/><span class="cb-box"></span><span class="cb-lbl">Facebook</span></label>
+                <label class="cb-item"><input type="checkbox" id="rs_tt"/><span class="cb-box"></span><span class="cb-lbl">TikTok</span></label>
+                <label class="cb-item"><input type="checkbox" id="rs_li"/><span class="cb-box"></span><span class="cb-lbl">LinkedIn</span></label>
+                <label class="cb-item"><input type="checkbox" id="rs_yt"/><span class="cb-box"></span><span class="cb-lbl">YouTube</span></label>
+                <label class="cb-item"><input type="checkbox" id="rs_aucun"/><span class="cb-box"></span><span class="cb-lbl">Aucun pour l'instant</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Avez-vous un site web ?</label>
+              <div class="radio-group" style="flex-direction:column">
+                <label class="radio-pill"><input type="radio" name="site" value="non"/><span class="radio-lbl">Non</span></label>
+                <label class="radio-pill"><input type="radio" name="site" value="en-cours"/><span class="radio-lbl">En cours de création</span></label>
+                <label class="radio-pill"><input type="radio" name="site" value="oui-basique"/><span class="radio-lbl">Oui, basique</span></label>
+                <label class="radio-pill"><input type="radio" name="site" value="oui-complet"/><span class="radio-lbl">Oui, complet</span></label>
+              </div>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Quel est votre plus grand défi de communication actuellement ?</label>
+              <textarea class="form-textarea" id="f_defi" placeholder="ex. Je n'arrive pas à créer du contenu régulier, mes visuels ne rendent pas compte de la qualité de mon travail..."></textarea>
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Y a-t-il des contraintes particulières à prendre en compte ?</label>
+              <p class="form-sublabel">Droit à l'image, confidentialité, charte imposée par un tiers…</p>
+              <textarea class="form-textarea" id="f_contraintes" placeholder="ex. Pas de visages identifiables, droit à l'image des enfants..." style="min-height:75px"></textarea>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goTo(4)">← Retour</button>
+            <span class="form-nav-info">6 / 7</span>
+            <button class="btn-primary" onclick="goTo(6)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- STEP 7 : Récap & email -->
+        <div class="form-panel" id="panel-6">
+          <p class="panel-title">Presque terminé !</p>
+          <p class="panel-desc">Entrez votre email pour recevoir votre devis estimatif personnalisé. Vous pouvez aussi le consulter directement ici.</p>
+          <div class="form-grid one-col">
+            <div class="form-group">
+              <label class="form-label">Votre adresse email</label>
+              <input class="form-input" id="f_email" type="email" placeholder="votre@email.com"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message complémentaire (optionnel)</label>
+              <textarea class="form-textarea" id="f_message" placeholder="Tout ce que vous souhaitez ajouter, une question particulière, une précision..."></textarea>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-secondary" onclick="goTo(5)">← Retour</button>
+            <span class="form-nav-info">7 / 7</span>
+            <button class="btn-primary" onclick="generateDevis()">Générer mon devis ✦</button>
+          </div>
+        </div>
+
+        <!-- DEVIS RESULT -->
+        <div class="devis-result" id="devisResult">
+          <div class="devis-header-box">
+            <h3 id="devis-title">Devis estimatif — Laurie Fuoco</h3>
+            <p id="devis-subtitle">Personnalisé pour votre projet</p>
+          </div>
+          <div class="devis-lines" id="devis-lines"></div>
+          <div class="devis-total-box">
+            <span class="devis-total-label">Estimation totale</span>
+            <span class="devis-total-amount" id="devis-total">—</span>
+          </div>
+          <p class="devis-disclaimer">
+            ⚠️ Cette estimation est indicative et fournie à titre informatif. Elle sera affinée lors d'un échange direct. Les tarifs peuvent varier selon la complexité finale du projet, les frais de déplacement et les besoins spécifiques. Un devis formel et contractuel vous sera transmis après notre première consultation.
+          </p>
+          <div class="form-group" style="margin-bottom:.5rem">
+            <label class="form-label">Recevoir ce devis par email</label>
+            <div class="email-row">
+              <input class="form-input" id="devis-email-send" type="email" placeholder="votre@email.com"/>
+              <button class="send-btn" onclick="sendDevis()">Envoyer →</button>
+            </div>
+            <div class="send-confirm" id="sendConfirm">✓ Bien reçu ! Laurie vous contactera dans les 48h pour affiner ce devis ensemble.</div>
+          </div>
+          <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(60,51,51,.08);display:flex;gap:.75rem;flex-wrap:wrap">
+            <button class="btn-secondary" onclick="resetForm()">← Recommencer</button>
+            <button class="btn-primary" onclick="closeModal()">Fermer ✕</button>
+          </div>
+        </div>
+
+      </div><!-- /modal-body -->
+    </div><!-- /modal-box -->
+  </div><!-- /modal-overlay -->
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="container" style="text-align:center">
+      <p class="section-label">Démarrons</p>
+      <h2 class="section-title" style="color:var(--cream)">Un projet en <em>tête ?</em></h2>
+      <p class="contact-tagline">Parlez-moi de votre univers. Je suis disponible pour des missions en freelance, des collaborations ponctuelles ou des projets sur la durée.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:contact@lauriefuoco.fr" class="contact-link primary">✉ M'écrire un email</a>
+        <a href="https://lauriefuoco.my.canva.site/" target="_blank" class="contact-link">◈ Voir le portfolio</a>
+        <a href="#" class="contact-link">↗ Instagram</a>
+      </div>
+      <p style="margin-top:3rem;font-size:.72rem;color:rgba(240,236,247,.22);letter-spacing:.1em">© 2025 Laurie Fuoco — Freelance Créatrice Visuelle</p>
+    </div>
+  </section>
+
+  <script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');} });
+  },{threshold:.12}).observe ? (() => {
+    reveals.forEach(el=>new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+    },{threshold:.12}).observe(el));
+  })() : null;
+
+  // ── MODAL ──
+  function openModal(){document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+  function handleOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+
+  // ── STEPS ──
+  let currentStep=0;
+  const totalSteps=7;
+  function goTo(n){
+    document.querySelectorAll('.form-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+n).classList.add('active');
+    currentStep=n;
+    const pct=Math.round(((n+1)/totalSteps)*100);
+    document.getElementById('progressFill').style.width=pct+'%';
+    document.getElementById('progressLabel').textContent='Étape '+(n+1)+' / '+totalSteps;
+    const titles=['Votre projet','Vos besoins','Vos attentes','Volume & délais','Budget','Communication','Récapitulatif'];
+    document.getElementById('modalStepTitle').textContent=titles[n]||'';
+    document.getElementById('modalBox').scrollTop=0;
+  }
+
+  // ── DEVIS GENERATOR ──
+  function generateDevis(){
+    const lines=[];
+    let total=0;
+
+    const nom=document.getElementById('f_nom').value||'Client';
+    const structure=document.getElementById('f_structure').value;
+    const secteur=document.querySelector('input[name="secteur"]:checked')?.value||'autre';
+    const deadline=document.getElementById('f_deadline').value;
+    const collab=document.getElementById('f_collab').value;
+    const budgetPref=document.querySelector('input[name="budget"]:checked')?.value||'sais-pas';
+    const jours=document.querySelector('input[name="jours"]:checked')?.value||'0';
+    const freq=document.querySelector('input[name="freq"]:checked')?.value||'0';
+    const email=document.getElementById('f_email').value;
+
+    // Services sélectionnés
+    const services={
+      photo: document.getElementById('cb_photo').checked,
+      video: document.getElementById('cb_video').checked,
+      identite: document.getElementById('cb_identite').checked,
+      print: document.getElementById('cb_print').checked,
+      rs: document.getElementById('cb_rs').checked,
+      pack: document.getElementById('cb_pack').checked,
+    };
+
+    // Multiplicateur secteur
+    const secteurLabel={'bien-etre':'Bien-être & Soin','theatre':'Théâtre / Spectacle','association':'Association / Culture','entreprise':'Entreprise','independant':'Indépendant·e','autre':'Autre'}[secteur]||'';
+
+    // Urgence
+    const urgenceBonus = deadline==='urgent' ? 1.2 : 1;
+    const urgenceNote = deadline==='urgent' ? ' + majoration urgence 20%' : '';
+
+    // ── Calcul par prestation ──
+    if(services.photo || services.pack){
+      let base=0;
+      const joursLabel={'demi':'Demi-journée','1':'1 journée','2-3':'2–3 jours','4+':'4 jours ou +','0':''}[jours]||'';
+      if(jours==='demi') base=350;
+      else if(jours==='1') base=600;
+      else if(jours==='2-3') base=1300;
+      else if(jours==='4+') base=2200;
+      else if(services.photo) base=450; // forfait minimal
+      const amt=Math.round(base*urgenceBonus);
+      if(base>0){total+=amt;lines.push({label:'📷 Photographie'+urgenceNote,sub:joursLabel?joursLabel+' de tournage + retouche livraison 30 photos':'Forfait reportage + retouche',price:amt+'€'});}
+    }
+
+    if(services.video || services.pack){
+      let base=0;
+      if(jours==='demi') base=500;
+      else if(jours==='1') base=900;
+      else if(jours==='2-3') base=1800;
+      else if(jours==='4+') base=3000;
+      else if(services.video) base=700;
+      const amt=Math.round(base*urgenceBonus);
+      if(base>0){total+=amt;lines.push({label:'🎬 Vidéo / Montage'+urgenceNote,sub:'Tournage + montage + étalonnage couleur',price:amt+'€'});}
+    }
+
+    if(services.identite || services.pack){
+      const charte=document.querySelector('input[name="charte"]:checked')?.value||'non';
+      let base=charte==='refonte'?900:charte==='partielle'?600:800;
+      const amt=Math.round(base*urgenceBonus);
+      total+=amt;
+      lines.push({label:'✦ Identité visuelle'+urgenceNote,sub:'Logo + palette + typographies + guide d\'utilisation',price:amt+'€'});
+    }
+
+    if(services.print || services.pack){
+      const base=350;
+      const amt=Math.round(base*urgenceBonus);
+      total+=amt;
+      lines.push({label:'🖨 Supports print'+urgenceNote,sub:'Affiche + flyer (formats print & web)',price:amt+'€'});
+    }
+
+    if(services.rs || services.pack){
+      let base=0;
+      if(freq==='2-3') base=400;
+      else if(freq==='5+') base=650;
+      else if(freq==='stories') base=750;
+      else base=300;
+      if(collab==='recurrent') base=base*0.9; // fidélité
+      const amt=Math.round(base*urgenceBonus);
+      total+=amt;
+      const freqLabel={'2-3':'2-3 posts/semaine','5+':'5+ posts/semaine','stories':'Stories quotidiennes','0':''}[freq]||'';
+      lines.push({label:'◎ Réseaux sociaux / mois'+urgenceNote,sub:(freqLabel?freqLabel+' ':'')+'Création visuels + légendes + calendrier éditorial',price:amt+'€/mois'});
+    }
+
+    // Si rien de sélectionné
+    if(lines.length===0){
+      total=500;
+      lines.push({label:'Consultation & audit de communication',sub:'Analyse de votre situation actuelle + recommandations',price:'À partir de 250 €'});
+      lines.push({label:'Accompagnement personnalisé',sub:'À définir ensemble selon vos besoins',price:'Sur devis'});
+    }
+
+    // ── Affichage ──
+    const subtitle=structure?`Pour ${structure} — ${secteurLabel}`:`Secteur : ${secteurLabel}`;
+    document.getElementById('devis-subtitle').textContent=subtitle;
+
+    const linesEl=document.getElementById('devis-lines');
+    linesEl.innerHTML=lines.map(l=>`
+      <div class="devis-line">
+        <div class="devis-line-label">${l.label}<small>${l.sub}</small></div>
+        <div class="devis-line-price">${l.price}</div>
+      </div>`).join('');
+
+    const totalStr = total>0 ? total.toLocaleString('fr-FR')+'€' : 'Sur devis';
+    document.getElementById('devis-total').textContent=totalStr;
+
+    // Pre-fill email
+    if(email) document.getElementById('devis-email-send').value=email;
+
+    // Show result
+    document.querySelectorAll('.form-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('progressFill').style.width='100%';
+    document.getElementById('progressLabel').textContent='Votre devis est prêt ✦';
+    document.getElementById('modalStepTitle').textContent='Votre devis estimatif';
+    document.getElementById('devisResult').classList.add('show');
+    document.getElementById('modalBox').scrollTop=0;
+  }
+
+  function sendDevis(){
+    const email=document.getElementById('devis-email-send').value;
+    if(!email||!email.includes('@')){
+      document.getElementById('devis-email-send').style.borderColor='#c0392b';
+      return;
+    }
+    document.getElementById('sendConfirm').classList.add('show');
+    document.querySelector('.send-btn').textContent='Envoyé ✓';
+    document.querySelector('.send-btn').style.background='#4a7c59';
+  }
+
+  function resetForm(){
+    document.getElementById('devisResult').classList.remove('show');
+    document.getElementById('sendConfirm').classList.remove('show');
+    goTo(0);
+  }
+  </script>
+</body>
+</html>
